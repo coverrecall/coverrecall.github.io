@@ -229,6 +229,148 @@
     .pilot-side { position: relative; display: flex; justify-content: center; }
     .pilot-side img { width: 240px; opacity: .95; }
 
+    /* ---------- Countdown ---------- */
+    .countdown {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.85fr) minmax(300px, 1.15fr);
+      gap: 20px 28px;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px 18px 18px 24px;
+      margin: 0 0 40px;
+      box-shadow: 0 18px 50px -34px rgba(34, 40, 49, 0.45);
+    }
+    .countdown-lead {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.011em;
+    }
+    .countdown-units { display: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .countdown.is-ready .countdown-units { display: grid; }
+    .cd-unit { background: var(--charcoal); color: #fff; border-radius: 14px; padding: 12px 4px 10px; text-align: center; }
+    .cd-num {
+      display: block;
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--aqua);
+      font-variant-numeric: tabular-nums;
+    }
+    .cd-label {
+      display: block;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #D5DADF;
+    }
+
+    /* ---------- Calculator ---------- */
+    .calc-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: stretch; }
+    .calc-card, .calc-results { border-radius: var(--radius); }
+    .calc-card { background: #fff; border: 1px solid var(--line); padding: 28px; }
+    .calc-results {
+      background: var(--charcoal);
+      color: #fff;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+    }
+    .example-note {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 12px;
+      margin: 0 0 20px;
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+    .calc-fields { display: grid; gap: 16px; }
+    .calc-fields label { display: grid; gap: 7px; font-size: 15px; font-weight: 700; }
+    .calc-fields input {
+      font: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--charcoal);
+      background: #fff;
+      border: 1.5px solid #D5DEE1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      width: 100%;
+    }
+    .calc-fields input:focus-visible { outline: 3px solid var(--aqua); outline-offset: 2px; }
+    .calc-kicker {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--aqua);
+    }
+    .calc-figure {
+      margin: 0;
+      font-size: clamp(32px, 4vw, 42px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+    .calc-hint { margin: 8px 0 0; color: #D5DADF; font-size: 15px; }
+
+    /* ---------- Pilot form ---------- */
+    .pilot-form {
+      grid-column: 1 / -1;
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 16px;
+    }
+    .pilot-form .field { display: grid; gap: 6px; min-width: 0; }
+    .pilot-form .field-wide { grid-column: 1 / -1; }
+    .pilot-form label { font-size: 14px; font-weight: 700; color: #fff; }
+    .pilot-form .opt { font-weight: 600; color: #D5DADF; }
+    .pilot-form input[type="text"],
+    .pilot-form input[type="email"],
+    .pilot-form input[type="tel"] {
+      font: inherit;
+      font-size: 16px;
+      color: var(--charcoal);
+      background: #fff;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 12px 14px;
+      width: 100%;
+    }
+    .pilot-form input:focus-visible { outline: 3px solid var(--aqua); outline-offset: 1px; }
+    .pilot-form .form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 22px;
+      align-items: center;
+      margin-top: 4px;
+    }
+    .pilot-fallback { margin: 0; font-size: 15px; color: #D5DADF; }
+    .pilot-fallback a {
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 2px solid var(--aqua);
+      padding-bottom: 1px;
+    }
+    .pilot-fallback a:hover { color: var(--aqua); }
+    #problem, #how-it-works, #who, #calculator, #pilot { scroll-margin-top: 92px; }
+
     /* ---------- Footer ---------- */
     .site-footer { background: #1B2027; color: #C9CFD4; padding: 44px 0; border-top: 4px solid var(--aqua); }
     .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
@@ -246,6 +388,7 @@
       .who-grid { grid-template-columns: 1fr; gap: 36px; }
       .pilot-box { grid-template-columns: 1fr; padding: 52px 44px; }
       .pilot-side { display: none; }
+      .countdown { grid-template-columns: 1fr; padding: 18px; }
     }
 
     @media (max-width: 760px) {
@@ -253,7 +396,7 @@
       .header-inner { height: 66px; }
       .brand img { width: 176px; }
       .nav a:not(.btn) { display: none; }
-      .cards-3, .steps { grid-template-columns: 1fr; }
+      .cards-3, .steps, .calc-layout, .pilot-form { grid-template-columns: 1fr; }
       .pilot { padding-bottom: 64px; }
       .footer-meta { align-items: flex-start; }
     }
@@ -274,7 +417,9 @@
       .hub { padding: 18px 16px 4px; }
       .hub li { font-size: 15px; }
       .pilot-box { padding: 40px 24px; border-radius: 22px; }
-      .pilot-actions .btn { width: 100%; }
+      .pilot-form .btn, .pilot-form .form-actions { width: 100%; }
+      .cd-num { font-size: 26px; }
+      .calc-card, .calc-results { padding: 22px 18px; }
     }
   </style>
 </head>
@@ -290,7 +435,7 @@
         <a href="#problem">The problem</a>
         <a href="#how-it-works">How it works</a>
         <a href="#who">Who it's for</a>
-        <a class="btn btn-dark btn-sm" href="mailto:victor@coverrecall.ca?subject=CoverRecall%20pilot">Join the pilot</a>
+        <a class="btn btn-dark btn-sm" href="#pilot">Join the pilot</a>
       </nav>
     </div>
   </header>
@@ -300,13 +445,35 @@
 
     <!-- Hero -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
+      <div class="container">
+        <div class="countdown">
+          <p class="countdown-lead" id="countdown-lead">Most dental plans reset January 1. Time left to get patients booked:</p>
+          <div class="countdown-units" id="countdown-units">
+            <div class="cd-unit">
+              <span class="cd-num" id="cd-days">0</span>
+              <span class="cd-label" id="cd-days-label">Days</span>
+            </div>
+            <div class="cd-unit">
+              <span class="cd-num" id="cd-hours">00</span>
+              <span class="cd-label" id="cd-hours-label">Hours</span>
+            </div>
+            <div class="cd-unit">
+              <span class="cd-num" id="cd-minutes">00</span>
+              <span class="cd-label" id="cd-minutes-label">Minutes</span>
+            </div>
+            <div class="cd-unit">
+              <span class="cd-num" id="cd-seconds">00</span>
+              <span class="cd-label" id="cd-seconds-label">Seconds</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-grid">
         <div>
           <span class="pill"><span class="dot" aria-hidden="true"></span>Pre-launch · Ontario pilot</span>
           <h1 id="hero-title">Get patients booked before their <span class="accent">dental benefits reset.</span></h1>
           <p class="lead">CoverRecall is an AI platform for Canadian dental practices. It reads each patient's insurance plan limits, flags who still has unused coverage or is due for a cleaning, and gets them booked before their benefits reset.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="mailto:victor@coverrecall.ca?subject=CoverRecall%20pilot">
+            <a class="btn btn-primary" href="#pilot">
               Join the pilot
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </a>
@@ -356,6 +523,7 @@
               </li>
             </ul>
           </div>
+        </div>
         </div>
       </div>
     </section>
@@ -453,6 +621,45 @@
       </div>
     </section>
 
+    <!-- Calculator -->
+    <section id="calculator" class="tint" aria-labelledby="calc-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Your clinic's numbers</p>
+          <h2 id="calc-title">See the revenue at stake.</h2>
+          <p>Enter your own patient count and recall fee. Example numbers are filled in so you can see the math. Replace them with your clinic's own.</p>
+        </div>
+        <div class="calc-layout">
+          <div class="calc-card">
+            <p class="example-note"><span class="pill"><span class="dot" aria-hidden="true"></span>Example numbers</span> Replace these with your clinic's own.</p>
+            <div class="calc-fields">
+              <label for="calc-patients">Patients who haven't used their full benefits this year, or are overdue for a recall visit
+                <input id="calc-patients" type="number" inputmode="numeric" min="0" step="1" value="25">
+              </label>
+              <label for="calc-fee">Your average recall visit fee (CAD)
+                <input id="calc-fee" type="number" inputmode="decimal" min="0" step="0.01" value="180">
+              </label>
+              <label for="calc-rate">Optional: % CoverRecall could help book
+                <input id="calc-rate" type="number" inputmode="decimal" min="0" max="100" step="1" value="20">
+              </label>
+            </div>
+          </div>
+          <div class="calc-results" aria-live="polite">
+            <div>
+              <p class="calc-kicker">Dollars at stake</p>
+              <p class="calc-figure" id="calc-stake">CAD 4,500.00</p>
+              <p class="calc-hint" id="calc-stake-formula">25 × CAD 180.00</p>
+            </div>
+            <div>
+              <p class="calc-kicker">Estimated recovered</p>
+              <p class="calc-figure" id="calc-recovered">CAD 900.00</p>
+              <p class="calc-hint" id="calc-recovered-formula">CAD 4,500.00 × 20%</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Pilot CTA -->
     <section class="pilot" id="pilot" aria-labelledby="pilot-title">
       <div class="container">
@@ -461,17 +668,44 @@
             <p class="eyebrow">Pilot program</p>
             <h2 id="pilot-title">Join our Ontario pilot.</h2>
             <p>CoverRecall is pre-launch. We're starting with a small pilot group of Ontario practices before going Canada-wide. If you run a dental practice and want to be part of it, we'd like to hear from you.</p>
-            <div class="pilot-actions">
-              <a class="btn btn-primary" href="mailto:victor@coverrecall.ca?subject=CoverRecall%20pilot">
-                Join the pilot
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-              </a>
-              <a class="pilot-email" href="mailto:victor@coverrecall.ca">victor@coverrecall.ca</a>
-            </div>
           </div>
           <div class="pilot-side" aria-hidden="true">
             <img src="coverrecall-logo-light.png" alt="" width="1033" height="189">
           </div>
+          <form id="pilot-form" class="pilot-form" action="https://formsubmit.co/victor@coverrecall.ca" method="POST">
+            <input type="hidden" name="_subject" value="CoverRecall pilot sign-up">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="https://coverrecall.ca/thanks.html">
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="field">
+              <label for="pilot-name">Name</label>
+              <input id="pilot-name" name="Name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="pilot-clinic">Clinic name</label>
+              <input id="pilot-clinic" name="Clinic name" type="text" autocomplete="organization" required>
+            </div>
+            <div class="field">
+              <label for="pilot-phone">Phone</label>
+              <input id="pilot-phone" name="Phone" type="tel" autocomplete="tel" required>
+            </div>
+            <div class="field">
+              <label for="pilot-email">Email</label>
+              <input id="pilot-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field field-wide">
+              <label for="pilot-city">City <span class="opt">(optional)</span></label>
+              <input id="pilot-city" name="City" type="text" autocomplete="address-level2">
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">
+                Join the pilot
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </button>
+              <p class="pilot-fallback">Or email <a href="mailto:victor@coverrecall.ca">victor@coverrecall.ca</a></p>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -488,5 +722,107 @@
       </div>
     </div>
   </footer>
+  <script>
+    (function () {
+      // January 1 00:00 in America/Toronto is 05:00 UTC. January is always EST (UTC−5).
+      var TARGET_HOUR_UTC = 5;
+
+      function nextReset(nowMs) {
+        var year = new Date(nowMs).getUTCFullYear();
+        var target = Date.UTC(year, 0, 1, TARGET_HOUR_UTC, 0, 0, 0);
+        if (nowMs >= target) target = Date.UTC(year + 1, 0, 1, TARGET_HOUR_UTC, 0, 0, 0);
+        return target;
+      }
+
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+      var units = document.getElementById("countdown-units");
+      var countdown = document.querySelector(".countdown");
+      if (units && countdown) {
+        countdown.classList.add("is-ready");
+        var dayEl = document.getElementById("cd-days");
+        var hourEl = document.getElementById("cd-hours");
+        var minuteEl = document.getElementById("cd-minutes");
+        var secondEl = document.getElementById("cd-seconds");
+        var dayLabel = document.getElementById("cd-days-label");
+        var hourLabel = document.getElementById("cd-hours-label");
+        var minuteLabel = document.getElementById("cd-minutes-label");
+        var secondLabel = document.getElementById("cd-seconds-label");
+
+        function tick() {
+          var diff = nextReset(Date.now()) - Date.now();
+          if (diff < 0) diff = 0;
+          var total = Math.floor(diff / 1000);
+          var days = Math.floor(total / 86400);
+          var hours = Math.floor((total % 86400) / 3600);
+          var minutes = Math.floor((total % 3600) / 60);
+          var seconds = total % 60;
+          dayEl.textContent = String(days);
+          hourEl.textContent = pad(hours);
+          minuteEl.textContent = pad(minutes);
+          secondEl.textContent = pad(seconds);
+          dayLabel.textContent = days === 1 ? "Day" : "Days";
+          hourLabel.textContent = hours === 1 ? "Hour" : "Hours";
+          minuteLabel.textContent = minutes === 1 ? "Minute" : "Minutes";
+          secondLabel.textContent = seconds === 1 ? "Second" : "Seconds";
+        }
+
+        tick();
+        setInterval(tick, 1000);
+      }
+
+      var patientsEl = document.getElementById("calc-patients");
+      var feeEl = document.getElementById("calc-fee");
+      var rateEl = document.getElementById("calc-rate");
+      var stakeEl = document.getElementById("calc-stake");
+      var recoveredEl = document.getElementById("calc-recovered");
+      var stakeFormula = document.getElementById("calc-stake-formula");
+      var recoveredFormula = document.getElementById("calc-recovered-formula");
+      var cad = new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD", currencyDisplay: "code" });
+
+      function readNonNegative(el) {
+        var n = Number(el.value);
+        if (!isFinite(n) || n < 0) return 0;
+        return n;
+      }
+
+      function updateCalc() {
+        var patients = readNonNegative(patientsEl);
+        var fee = readNonNegative(feeEl);
+        var stake = Math.round((patients * fee + Number.EPSILON) * 100) / 100;
+        stakeEl.textContent = cad.format(stake);
+        stakeFormula.textContent = patients.toLocaleString("en-CA") + " × " + cad.format(fee);
+
+        var raw = rateEl.value.trim();
+        if (raw === "" || !isFinite(Number(raw))) {
+          recoveredEl.textContent = "—";
+          recoveredFormula.textContent = "Enter a percentage to estimate this.";
+          return;
+        }
+        var rate = Math.min(100, Math.max(0, Number(raw)));
+        var recovered = Math.round((stake * (rate / 100) + Number.EPSILON) * 100) / 100;
+        recoveredEl.textContent = cad.format(recovered);
+        recoveredFormula.textContent = cad.format(stake) + " × " + rate.toLocaleString("en-CA") + "%";
+      }
+
+      if (patientsEl && feeEl && rateEl && stakeEl && recoveredEl) {
+        patientsEl.addEventListener("input", updateCalc);
+        feeEl.addEventListener("input", updateCalc);
+        rateEl.addEventListener("input", updateCalc);
+        updateCalc();
+      }
+
+      var nameField = document.getElementById("pilot-name");
+      var joinLinks = document.querySelectorAll('a[href="#pilot"]');
+      for (var i = 0; i < joinLinks.length; i++) {
+        joinLinks[i].addEventListener("click", function () {
+          if (!nameField) return;
+          window.setTimeout(function () {
+            nameField.focus({ preventScroll: true });
+          }, 400);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
