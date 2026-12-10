@@ -219,7 +219,65 @@
     .why-diff h3 { font-size: 19px; margin: 0 0 8px; }
     .why-diff p { margin: 0; color: var(--ink-soft); font-size: 16px; }
     .why-subhead { font-size: clamp(22px, 2.6vw, 28px); line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 22px; }
-    .why-cta { margin-top: 36px; }
+    .pilot-gets {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 32px 28px 28px;
+      margin: 0 0 56px;
+      box-shadow: 0 18px 50px -34px rgba(34, 40, 49, 0.4);
+    }
+    .pilot-gets-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .pilot-get { background: var(--tint); border-radius: 16px; padding: 22px 20px 20px; }
+    .pilot-get h3 { font-size: 18px; margin: 14px 0 8px; }
+    .pilot-get p { margin: 0; color: var(--ink-soft); font-size: 16px; }
+    .pilot-get .icon-box {
+      width: 50px; height: 50px; border-radius: 13px;
+      background: var(--tint-aqua); color: var(--teal);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pilot-get .icon-box svg { width: 26px; height: 26px; }
+    .pilot-get .message-sample {
+      margin: 14px 0 8px;
+      padding: 12px 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--charcoal);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+    .pilot-get .example-amount {
+      display: inline-block;
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+    .coming { margin-top: 40px; }
+    .coming h3 {
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .chip {
+      border: 1px dashed #C5D0D3;
+      color: var(--muted);
+      background: transparent;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .why-alongside { margin: 28px 0 0; color: var(--charcoal); font-size: 16px; }
+    .why-cta { margin-top: 28px; }
 
     /* Pilot CTA */
     .pilot { padding: 0 0 88px; }
@@ -410,7 +468,7 @@
       .header-inner { height: 66px; }
       .brand img { width: 176px; }
       .nav a:not(.btn) { display: none; }
-      .cards-3, .steps, .why-diffs, .calc-layout, .pilot-form { grid-template-columns: 1fr; }
+      .cards-3, .steps, .why-diffs, .pilot-gets-grid, .calc-layout, .pilot-form { grid-template-columns: 1fr; }
       .pilot { padding-bottom: 64px; }
       .footer-meta { align-items: flex-start; }
     }
@@ -547,23 +605,51 @@
       <div class="container">
         <div class="section-head">
           <h2 id="why-title">Why CoverRecall</h2>
-          <p>Other tools treat insurance as one more filter. For us, it's the whole product: we know what every patient's plan still covers and turn it into booked chairs.</p>
+          <p>Recall tools tell your team who's due. CoverRecall knows what each patient's plan still covers, and does the outreach for you.</p>
         </div>
         <div class="why-diffs">
           <article class="why-diff">
-            <h3>Built for Canada</h3>
-            <p>Made for Canadian dental plans, the CDCP and Ontario clinics.</p>
-          </article>
-          <article class="why-diff">
             <h3>Coverage-first</h3>
-            <p>For every patient, what's left, what it covers, when it resets, and the visit that uses it.</p>
+            <p>We work from each patient's remaining benefits, not just a recall list.</p>
           </article>
           <article class="why-diff">
-            <h3>You pay for results</h3>
-            <p>You pay for kept appointments, not software seats.</p>
+            <h3>Done for you</h3>
+            <p>We text, email and book in your clinic's name. Your front desk does nothing extra.</p>
+          </article>
+          <article class="why-diff">
+            <h3>Pay for results</h3>
+            <p>After the pilot, you pay only for appointments patients actually keep.</p>
           </article>
         </div>
-        <h3 class="why-subhead">What it does</h3>
+        <div class="pilot-gets">
+          <h3 class="why-subhead" id="pilot-gets-title">What pilot clinics get</h3>
+          <div class="pilot-gets-grid">
+            <article class="pilot-get">
+              <div class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.1.1l2.4-2.4a5 5 0 0 0-7.1-7.1l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.1-.1L4.5 13.3a5 5 0 0 0 7.1 7.1l1.2-1.2"/></svg>
+              </div>
+              <h3>Personal benefits-left link</h3>
+              <p>Each patient gets a message like this, with a link that shows it and books in one tap.</p>
+              <p class="message-sample">“You have about $640 of dental coverage left before January 1”</p>
+              <p class="example-amount">Example amount</p>
+            </article>
+            <article class="pilot-get">
+              <div class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.8 3.8 5.8 3.8 9s-1.3 6.2-3.8 9c-2.5-2.8-3.8-5.8-3.8-9s1.3-6.2 3.8-9Z"/></svg>
+              </div>
+              <h3>In your patient's language</h3>
+              <p>Messages in English, Punjabi, Mandarin, Cantonese, Tamil, Portuguese, Italian and more.</p>
+            </article>
+            <article class="pilot-get">
+              <div class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="8" height="14" rx="1.5"/><rect x="13" y="5" width="8" height="14" rx="1.5"/><path d="M5 9h4M15 9h4"/></svg>
+              </div>
+              <h3>Dec/Jan treatment splitter</h3>
+              <p>Big treatment plans are split across this year's and next year's benefits, so patients pay less out of pocket and say yes more often.</p>
+            </article>
+          </div>
+        </div>
+        <h3 class="why-subhead">Also included</h3>
         <div class="cards-3">
           <article class="card">
             <div class="icon-box" aria-hidden="true">
@@ -571,13 +657,6 @@
             </div>
             <h3>Coverage map</h3>
             <p>Every patient's plan, used and remaining benefits and reset dates, in one place.</p>
-          </article>
-          <article class="card">
-            <div class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="8" height="17" rx="1.5"/><rect x="13" y="3.5" width="8" height="17" rx="1.5"/><path d="M5.2 8h3.6M5.2 11.5h3.6M15.2 8h3.6M15.2 11.5h3.6"/></svg>
-            </div>
-            <h3>Treatment-plan closer</h3>
-            <p>Finds diagnosed but unbooked treatment and splits it across two benefit years so patients pay less.</p>
           </article>
           <article class="card">
             <div class="icon-box" aria-hidden="true">
@@ -607,7 +686,24 @@
             <h3>Owner dashboard</h3>
             <p>Unused coverage sitting in your practice right now, what we booked, and what it earned.</p>
           </article>
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="8" height="17" rx="1.5"/><rect x="13" y="3.5" width="8" height="17" rx="1.5"/><path d="M5.2 8h3.6M5.2 11.5h3.6M15.2 8h3.6M15.2 11.5h3.6"/></svg>
+            </div>
+            <h3>Treatment-plan closer</h3>
+            <p>Finds diagnosed but unbooked treatment and splits it across two benefit years so patients pay less.</p>
+          </article>
         </div>
+        <div class="coming">
+          <h3>Coming next</h3>
+          <ul class="chips">
+            <li class="chip">AI voice agent that calls and books</li>
+            <li class="chip">Predetermination autopilot</li>
+            <li class="chip">Two-plan family stacking</li>
+            <li class="chip">Year-round CDCP eligibility alerts</li>
+          </ul>
+        </div>
+        <p class="why-alongside">Works alongside your current recall or texting software. Nothing to cancel.</p>
         <div class="why-cta">
           <a class="btn btn-primary" href="#pilot">
             Claim a free pilot spot
