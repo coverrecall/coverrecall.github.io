@@ -207,6 +207,20 @@
     .canada-badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; font-weight: 700; color: var(--charcoal); font-size: 15px; }
     .canada-badge svg { width: 20px; height: 20px; color: var(--teal); }
 
+    /* Why CoverRecall */
+    .why-diffs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 0 0 56px; }
+    .why-diff {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--aqua);
+      border-radius: var(--radius);
+      padding: 26px 26px 24px;
+    }
+    .why-diff h3 { font-size: 19px; margin: 0 0 8px; }
+    .why-diff p { margin: 0; color: var(--ink-soft); font-size: 16px; }
+    .why-subhead { font-size: clamp(22px, 2.6vw, 28px); line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 22px; }
+    .why-cta { margin-top: 36px; }
+
     /* Pilot CTA */
     .pilot { padding: 0 0 88px; }
     .pilot-box {
@@ -369,7 +383,7 @@
       padding-bottom: 1px;
     }
     .pilot-fallback a:hover { color: var(--aqua); }
-    #problem, #how-it-works, #who, #calculator, #pilot { scroll-margin-top: 92px; }
+    #why, #problem, #how-it-works, #who, #calculator, #pilot { scroll-margin-top: 92px; }
 
     /* ---------- Footer ---------- */
     .site-footer { background: #1B2027; color: #C9CFD4; padding: 44px 0; border-top: 4px solid var(--aqua); }
@@ -396,7 +410,7 @@
       .header-inner { height: 66px; }
       .brand img { width: 176px; }
       .nav a:not(.btn) { display: none; }
-      .cards-3, .steps, .calc-layout, .pilot-form { grid-template-columns: 1fr; }
+      .cards-3, .steps, .why-diffs, .calc-layout, .pilot-form { grid-template-columns: 1fr; }
       .pilot { padding-bottom: 64px; }
       .footer-meta { align-items: flex-start; }
     }
@@ -409,7 +423,7 @@
       .hero { padding: 48px 0 56px; }
       h1 { font-size: 32px; }
       .lead { font-size: 17.5px; }
-      .hero-actions .btn { width: 100%; }
+      .hero-actions .btn, .why-cta .btn { width: 100%; }
       .flow { padding: 20px 16px; border-radius: 20px; }
       .sources { gap: 8px; }
       .source { padding: 12px 6px 10px; }
@@ -524,6 +538,81 @@
             </ul>
           </div>
         </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why CoverRecall -->
+    <section id="why" class="tint" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="why-title">Why CoverRecall</h2>
+          <p>Other tools treat insurance as one more filter. For us, it's the whole product: we know what every patient's plan still covers and turn it into booked chairs.</p>
+        </div>
+        <div class="why-diffs">
+          <article class="why-diff">
+            <h3>Built for Canada</h3>
+            <p>Made for Canadian dental plans, the CDCP and Ontario clinics.</p>
+          </article>
+          <article class="why-diff">
+            <h3>Coverage-first</h3>
+            <p>For every patient, what's left, what it covers, when it resets, and the visit that uses it.</p>
+          </article>
+          <article class="why-diff">
+            <h3>You pay for results</h3>
+            <p>You pay for kept appointments, not software seats.</p>
+          </article>
+        </div>
+        <h3 class="why-subhead">What it does</h3>
+        <div class="cards-3">
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6a2 2 0 0 1 2 2v14l-5-2.5L7 20V6a2 2 0 0 1 2-2Z"/><path d="M9 8h6M9 12h6"/></svg>
+            </div>
+            <h3>Coverage map</h3>
+            <p>Every patient's plan, used and remaining benefits and reset dates, in one place.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="8" height="17" rx="1.5"/><rect x="13" y="3.5" width="8" height="17" rx="1.5"/><path d="M5.2 8h3.6M5.2 11.5h3.6M15.2 8h3.6M15.2 11.5h3.6"/></svg>
+            </div>
+            <h3>Treatment-plan closer</h3>
+            <p>Finds diagnosed but unbooked treatment and splits it across two benefit years so patients pay less.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+            </div>
+            <h3>Daily chair-fill</h3>
+            <p>Every morning, open slots and cancellations get filled with the right patients.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="2.2"/><circle cx="16" cy="9" r="2.2"/><path d="M4.5 18.5c.6-2.2 2.2-3.5 3.5-3.5s2.9 1.3 3.5 3.5"/><path d="M12.5 18.5c.6-2.2 2.2-3.5 3.5-3.5s2.9 1.3 3.5 3.5"/></svg>
+            </div>
+            <h3>Family benefits</h3>
+            <p>Links households so spouse and family coverage gets used.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2.2 4L17 12H5"/></svg>
+            </div>
+            <h3>CDCP outreach</h3>
+            <p>Flags patients newly eligible for the Canadian Dental Care Plan and brings them back.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>
+            </div>
+            <h3>Owner dashboard</h3>
+            <p>Unused coverage sitting in your practice right now, what we booked, and what it earned.</p>
+          </article>
+        </div>
+        <div class="why-cta">
+          <a class="btn btn-primary" href="#pilot">
+            Claim a free pilot spot
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
         </div>
       </div>
     </section>
