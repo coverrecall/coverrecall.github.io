@@ -208,6 +208,8 @@
     .canada-badge svg { width: 20px; height: 20px; color: var(--teal); }
 
     /* Why CoverRecall */
+    #why .why-lead { display: block; margin: 0 0 12px; color: var(--charcoal); font-size: 20px; line-height: 1.35; }
+    #why .section-head p + p { margin-top: 0; }
     .why-diffs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 0 0 56px; }
     .why-diff {
       background: #fff;
@@ -219,45 +221,28 @@
     .why-diff h3 { font-size: 19px; margin: 0 0 8px; }
     .why-diff p { margin: 0; color: var(--ink-soft); font-size: 16px; }
     .why-subhead { font-size: clamp(22px, 2.6vw, 28px); line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 22px; }
-    .pilot-gets {
-      background: #fff;
+    .why-us { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin: 0 0 48px; }
+    .compare-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 0 0 12px;
       border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 32px 28px 28px;
-      margin: 0 0 56px;
-      box-shadow: 0 18px 50px -34px rgba(34, 40, 49, 0.4);
-    }
-    .pilot-gets-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .pilot-get { background: var(--tint); border-radius: 16px; padding: 22px 20px 20px; }
-    .pilot-get h3 { font-size: 18px; margin: 14px 0 8px; }
-    .pilot-get p { margin: 0; color: var(--ink-soft); font-size: 16px; }
-    .pilot-get .icon-box {
-      width: 50px; height: 50px; border-radius: 13px;
-      background: var(--tint-aqua); color: var(--teal);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .pilot-get .icon-box svg { width: 26px; height: 26px; }
-    .pilot-get .message-sample {
-      margin: 14px 0 8px;
-      padding: 12px 14px;
+      border-radius: var(--radius);
       background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      color: var(--charcoal);
-      font-size: 15px;
-      line-height: 1.45;
     }
-    .pilot-get .example-amount {
-      display: inline-block;
-      margin: 0;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-      color: var(--teal);
-    }
-    .coming { margin-top: 40px; }
-    .coming h3 {
+    .compare { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+    .compare th, .compare td { text-align: left; vertical-align: top; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+    .compare thead th { color: var(--charcoal); font-size: 14px; background: #fff; border-bottom: 2px solid var(--aqua); }
+    .compare tbody th { font-weight: 700; color: var(--charcoal); width: 24%; }
+    .compare thead th:nth-child(2), .compare tbody td:nth-child(2) { background: var(--tint-aqua); }
+    .compare tr:last-child th, .compare tr:last-child td { border-bottom: 0; }
+    .why-note, .why-footnotes { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .why-note { margin-bottom: 48px; }
+    .why-footnotes { margin-top: 22px; }
+    .why-footnotes p { margin: 0 0 4px; }
+    .fn { color: var(--teal); font-weight: 700; text-decoration: none; }
+    .coming, .pilot-now { margin-top: 36px; }
+    .coming h3, .pilot-now h3 {
       margin: 0 0 12px;
       font-size: 13px;
       font-weight: 700;
@@ -265,6 +250,7 @@
       text-transform: uppercase;
       color: var(--muted);
     }
+    .pilot-now h3 { color: var(--teal); }
     .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
     .chip {
       border: 1px dashed #C5D0D3;
@@ -276,8 +262,10 @@
       font-weight: 600;
       line-height: 1.3;
     }
-    .why-alongside { margin: 28px 0 0; color: var(--charcoal); font-size: 16px; }
+    .pilot-now .chip { border-style: solid; border-color: transparent; background: var(--tint-aqua); color: var(--teal); }
     .why-cta { margin-top: 28px; }
+    .why-cta-note { margin: 12px 0 0; color: var(--ink-soft); font-size: 15px; }
+    .vh { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
     /* Pilot CTA */
     .pilot { padding: 0 0 88px; }
@@ -468,7 +456,7 @@
       .header-inner { height: 66px; }
       .brand img { width: 176px; }
       .nav a:not(.btn) { display: none; }
-      .cards-3, .steps, .why-diffs, .pilot-gets-grid, .calc-layout, .pilot-form { grid-template-columns: 1fr; }
+      .cards-3, .steps, .why-diffs, .why-us, .calc-layout, .pilot-form { grid-template-columns: 1fr; }
       .pilot { padding-bottom: 64px; }
       .footer-meta { align-items: flex-start; }
     }
@@ -605,110 +593,113 @@
       <div class="container">
         <div class="section-head">
           <h2 id="why-title">Why CoverRecall</h2>
-          <p>Recall tools tell your team who's due. CoverRecall knows what each patient's plan still covers, and does the outreach for you.</p>
+          <p class="why-lead">Every patient reached in the language they speak at home, before their benefits disappear.</p>
+          <p>Recall tools tell your team who's due. CoverRecall knows what each patient's plan still covers, reaches each patient in their own language, and does the outreach for you. Then it brings back a booking your front desk confirms in one click.</p>
         </div>
         <div class="why-diffs">
           <article class="why-diff">
-            <h3>Coverage-first</h3>
-            <p>We work from each patient's remaining benefits, not just a recall list.</p>
+            <h3>Their own language.</h3>
+            <p>Texts and emails go out in the language each patient speaks at home, such as Punjabi, Mandarin, Cantonese, Portuguese, Urdu or Tamil, not just English. In the Toronto area, 26.3% of people speak mainly a language other than English or French at home.<a class="fn" href="#fn-census">*</a></p>
           </article>
           <article class="why-diff">
-            <h3>Done for you</h3>
-            <p>We text, email and book in your clinic's name. Your front desk does nothing extra.</p>
+            <h3>Coverage-first.</h3>
+            <p>We see each patient's remaining coverage and reset date, and reach out based on that.</p>
           </article>
           <article class="why-diff">
-            <h3>Pay for results</h3>
-            <p>After the pilot, you pay only for appointments patients actually keep.</p>
+            <h3>Done for you.</h3>
+            <p>We contact the patient ourselves and bring back a booking ready to confirm in one click.</p>
+          </article>
+          <article class="why-diff">
+            <h3>Paid per kept visit.</h3>
+            <p>After the free pilot, $40–50 per kept appointment: about 10–20% of a typical $250–400 Ontario recall visit.<a class="fn" href="#fn-oda">¹</a></p>
+          </article>
+          <article class="why-diff">
+            <h3>An add-on, not a rip-out.</h3>
+            <p>Works alongside your current recall software. Nothing to replace or cancel.</p>
           </article>
         </div>
-        <div class="pilot-gets">
-          <h3 class="why-subhead" id="pilot-gets-title">What pilot clinics get</h3>
-          <div class="pilot-gets-grid">
-            <article class="pilot-get">
-              <div class="icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.1.1l2.4-2.4a5 5 0 0 0-7.1-7.1l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.1-.1L4.5 13.3a5 5 0 0 0 7.1 7.1l1.2-1.2"/></svg>
-              </div>
-              <h3>Personal benefits-left link</h3>
-              <p>Each patient gets a message like this, with a link that shows it and books in one tap.</p>
-              <p class="message-sample">“You have about $640 of dental coverage left before January 1”</p>
-              <p class="example-amount">Example amount</p>
-            </article>
-            <article class="pilot-get">
-              <div class="icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.8 3.8 5.8 3.8 9s-1.3 6.2-3.8 9c-2.5-2.8-3.8-5.8-3.8-9s1.3-6.2 3.8-9Z"/></svg>
-              </div>
-              <h3>In your patient's language</h3>
-              <p>Messages in English, Punjabi, Mandarin, Cantonese, Tamil, Portuguese, Italian and more.</p>
-            </article>
-            <article class="pilot-get">
-              <div class="icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="8" height="14" rx="1.5"/><rect x="13" y="5" width="8" height="14" rx="1.5"/><path d="M5 9h4M15 9h4"/></svg>
-              </div>
-              <h3>Dec/Jan treatment splitter</h3>
-              <p>Big treatment plans are split across this year's and next year's benefits, so patients pay less out of pocket and say yes more often.</p>
-            </article>
-          </div>
+
+        <h3 class="why-subhead" id="compare-title">How CoverRecall compares</h3>
+        <div class="compare-scroll" tabindex="0">
+          <table class="compare" aria-labelledby="compare-title">
+            <thead>
+              <tr>
+                <th scope="col"><span class="vh">Question</span></th>
+                <th scope="col">CoverRecall</th>
+                <th scope="col">MaxAssist</th>
+                <th scope="col">DentRecall, Weave, CareCru</th>
+                <th scope="col">Smilepass</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Uses what's left on each patient's plan</th>
+                <td>Yes: remaining coverage and reset date</td>
+                <td>Ranks patients by visit history; no insurance data in its ranking</td>
+                <td>Due-date reminders</td>
+                <td>Yes: benefits data</td>
+              </tr>
+              <tr>
+                <th scope="row">Does the patient outreach</th>
+                <td>Yes: contacts the patient and returns a booking to confirm</td>
+                <td>Its AI gives staff a daily call list</td>
+                <td>Sends reminders; staff handle booking</td>
+                <td>No patient outreach</td>
+              </tr>
+              <tr>
+                <th scope="row">How the clinic pays</th>
+                <td>$40–50 per kept appointment<a class="fn" href="#fn-price">²</a></td>
+                <td>$395–595 a month</td>
+                <td>DentRecall $199–999 a month</td>
+                <td>Not public</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <h3 class="why-subhead">Also included</h3>
-        <div class="cards-3">
-          <article class="card">
-            <div class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6a2 2 0 0 1 2 2v14l-5-2.5L7 20V6a2 2 0 0 1 2-2Z"/><path d="M9 8h6M9 12h6"/></svg>
-            </div>
-            <h3>Coverage map</h3>
-            <p>Every patient's plan, used and remaining benefits and reset dates, in one place.</p>
+        <p class="why-note">Competitor details are from each company's public website or pricing page, as reviewed December 2026. Monthly prices are as published and may be in USD.</p>
+
+        <h3 class="why-subhead">Why us</h3>
+        <div class="why-us">
+          <article class="why-diff">
+            <h3>First principles: the pieces already exist. We connect them.</h3>
+            <p>The patient, the money left on their plan and the open chair are already there. CoverRecall connects them and earns a small share of a visit that otherwise wouldn't have happened.</p>
           </article>
-          <article class="card">
-            <div class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
-            </div>
-            <h3>Daily chair-fill</h3>
-            <p>Every morning, open slots and cancellations get filled with the right patients.</p>
-          </article>
-          <article class="card">
-            <div class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="2.2"/><circle cx="16" cy="9" r="2.2"/><path d="M4.5 18.5c.6-2.2 2.2-3.5 3.5-3.5s2.9 1.3 3.5 3.5"/><path d="M12.5 18.5c.6-2.2 2.2-3.5 3.5-3.5s2.9 1.3 3.5 3.5"/></svg>
-            </div>
-            <h3>Family benefits</h3>
-            <p>Links households so spouse and family coverage gets used.</p>
-          </article>
-          <article class="card">
-            <div class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2.2 4L17 12H5"/></svg>
-            </div>
-            <h3>CDCP outreach</h3>
-            <p>Flags patients newly eligible for the Canadian Dental Care Plan and brings them back.</p>
-          </article>
-          <article class="card">
-            <div class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>
-            </div>
-            <h3>Owner dashboard</h3>
-            <p>Unused coverage sitting in your practice right now, what we booked, and what it earned.</p>
-          </article>
-          <article class="card">
-            <div class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="8" height="17" rx="1.5"/><rect x="13" y="3.5" width="8" height="17" rx="1.5"/><path d="M5.2 8h3.6M5.2 11.5h3.6M15.2 8h3.6M15.2 11.5h3.6"/></svg>
-            </div>
-            <h3>Treatment-plan closer</h3>
-            <p>Finds diagnosed but unbooked treatment and splits it across two benefit years so patients pay less.</p>
+          <article class="why-diff">
+            <h3>Built like Palantir: a coverage map that gets smarter every day.</h3>
+            <p>Every message teaches us which plans, wording, language and timing get patients booked. That learning builds across clinics into a coverage map no recall tool has today.</p>
           </article>
         </div>
-        <div class="coming">
-          <h3>Coming next</h3>
+
+        <div class="pilot-now">
+          <h3>In the pilot today</h3>
           <ul class="chips">
-            <li class="chip">AI voice agent that calls and books</li>
-            <li class="chip">Predetermination autopilot</li>
-            <li class="chip">Two-plan family stacking</li>
-            <li class="chip">Year-round CDCP eligibility alerts</li>
+            <li class="chip">Personal benefits-left link</li>
+            <li class="chip">Texts and emails in the patient's own language</li>
+            <li class="chip">Dec/Jan treatment splitter</li>
           </ul>
         </div>
-        <p class="why-alongside">Works alongside your current recall or texting software. Nothing to cancel.</p>
+        <div class="coming">
+          <h3>Coming next · not yet available</h3>
+          <ul class="chips">
+            <li class="chip">AI voice agent</li>
+            <li class="chip">Predetermination autopilot</li>
+            <li class="chip">Family plan stacking</li>
+            <li class="chip">CDCP mode</li>
+            <li class="chip">Coverage network for insurers and employers</li>
+          </ul>
+        </div>
+
         <div class="why-cta">
           <a class="btn btn-primary" href="#pilot">
             Claim a free pilot spot
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </a>
+          <p class="why-cta-note">Free for 3 Ontario clinics through December 31, 2026.</p>
+        </div>
+        <div class="why-footnotes">
+          <p id="fn-census">* Statistics Canada, 2021 Census, Toronto census metropolitan area.</p>
+          <p id="fn-oda">¹ 2026 ODA Suggested Fee Guide, as publicly reported.</p>
+          <p id="fn-price">² Our planned post-pilot price. The pilot is free.</p>
         </div>
       </div>
     </section>
