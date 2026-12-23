@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CoverRecall | We fill your chairs with patients you already have, before their benefits disappear.</title>
-  <meta name="description" content="CoverRecall finds patients with unused dental coverage and gets them booked before it resets, and your front desk doesn't lift a finger.">
+  <title>CoverRecall | A new year of benefits, and a full year of bookings to get ahead on.</title>
+  <meta name="description" content="Most dental benefit plans reset on January 1. CoverRecall is a free January pilot for Ontario dental clinics: an AI benefits-aware recall layer that works alongside your existing software.">
   <meta name="theme-color" content="#222831">
   <link rel="canonical" href="https://coverrecall.ca/">
 
@@ -13,17 +13,17 @@
   <meta property="og:site_name" content="CoverRecall">
   <meta property="og:locale" content="en_CA">
   <meta property="og:url" content="https://coverrecall.ca/">
-  <meta property="og:title" content="CoverRecall | We fill your chairs with patients you already have, before their benefits disappear.">
-  <meta property="og:description" content="CoverRecall finds patients with unused dental coverage and gets them booked before it resets, and your front desk doesn't lift a finger.">
+  <meta property="og:title" content="CoverRecall | A new year of benefits, and a full year of bookings to get ahead on.">
+  <meta property="og:description" content="Most dental benefit plans reset on January 1. CoverRecall is a free January pilot for Ontario dental clinics: an AI benefits-aware recall layer that works alongside your existing software.">
   <meta property="og:image" content="https://coverrecall.ca/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="CoverRecall logo with the line: We fill your chairs with patients you already have, before their benefits disappear.">
+  <meta property="og:image:alt" content="CoverRecall logo">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="CoverRecall | We fill your chairs with patients you already have, before their benefits disappear.">
-  <meta name="twitter:description" content="CoverRecall finds patients with unused dental coverage and gets them booked before it resets, and your front desk doesn't lift a finger.">
+  <meta name="twitter:title" content="CoverRecall | A new year of benefits, and a full year of bookings to get ahead on.">
+  <meta name="twitter:description" content="Most dental benefit plans reset on January 1. CoverRecall is a free January pilot for Ontario dental clinics: an AI benefits-aware recall layer that works alongside your existing software.">
   <meta name="twitter:image" content="https://coverrecall.ca/og-image.png">
 
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -282,6 +282,14 @@
     }
     .pilot-box h2 { color: #fff; }
     .pilot-box p { color: #D5DADF; font-size: 18px; margin: 0 0 30px; max-width: 600px; }
+    .pilot-box .pilot-founding {
+      margin: -12px 0 30px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-wrap: pretty;
+    }
     .pilot-box .eyebrow { color: var(--aqua); }
     .pilot-actions { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; position: relative; }
     .pilot-email { color: #fff; font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--aqua); padding-bottom: 2px; }
@@ -289,46 +297,31 @@
     .pilot-side { position: relative; display: flex; justify-content: center; }
     .pilot-side img { width: 240px; opacity: .95; }
 
-    /* ---------- Countdown ---------- */
-    .countdown {
+    /* ---------- New Year start ---------- */
+    .year-start {
       display: grid;
-      grid-template-columns: minmax(220px, 0.85fr) minmax(300px, 1.15fr);
-      gap: 20px 28px;
+      grid-template-columns: minmax(220px, 0.9fr) minmax(280px, 1.1fr);
+      gap: 12px 28px;
       align-items: center;
       background: #fff;
       border: 1px solid var(--line);
       border-radius: 20px;
-      padding: 18px 18px 18px 24px;
+      padding: 20px 24px;
       margin: 0 0 40px;
       box-shadow: 0 18px 50px -34px rgba(34, 40, 49, 0.45);
     }
-    .countdown-lead {
+    .year-start-lead {
       margin: 0;
       font-size: 18px;
       font-weight: 700;
       line-height: 1.35;
       letter-spacing: -0.011em;
     }
-    .countdown-units { display: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-    .countdown.is-ready .countdown-units { display: grid; }
-    .cd-unit { background: var(--charcoal); color: #fff; border-radius: 14px; padding: 12px 4px 10px; text-align: center; }
-    .cd-num {
-      display: block;
-      font-size: clamp(26px, 3vw, 34px);
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      color: var(--aqua);
-      font-variant-numeric: tabular-nums;
-    }
-    .cd-label {
-      display: block;
-      margin-top: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      color: #D5DADF;
+    .year-start-copy {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 16px;
+      line-height: 1.5;
     }
 
     /* ---------- Calculator ---------- */
@@ -448,7 +441,7 @@
       .who-grid { grid-template-columns: 1fr; gap: 36px; }
       .pilot-box { grid-template-columns: 1fr; padding: 52px 44px; }
       .pilot-side { display: none; }
-      .countdown { grid-template-columns: 1fr; padding: 18px; }
+      .year-start { grid-template-columns: 1fr; padding: 18px; }
     }
 
     @media (max-width: 760px) {
@@ -478,7 +471,6 @@
       .hub li { font-size: 15px; }
       .pilot-box { padding: 40px 24px; border-radius: 22px; }
       .pilot-form .btn, .pilot-form .form-actions { width: 100%; }
-      .cd-num { font-size: 26px; }
       .calc-card, .calc-results { padding: 22px 18px; }
     }
   </style>
@@ -495,7 +487,7 @@
         <a href="#problem">The problem</a>
         <a href="#how-it-works">How it works</a>
         <a href="#who">Who it's for</a>
-        <a class="btn btn-dark btn-sm" href="#pilot">Join the pilot</a>
+        <a class="btn btn-dark btn-sm" href="#pilot">Join the January pilot</a>
       </nav>
     </div>
   </header>
@@ -506,43 +498,26 @@
     <!-- Hero -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container">
-        <div class="countdown">
-          <p class="countdown-lead" id="countdown-lead">Most dental plans reset January 1. Time left to get patients booked:</p>
-          <div class="countdown-units" id="countdown-units">
-            <div class="cd-unit">
-              <span class="cd-num" id="cd-days">0</span>
-              <span class="cd-label" id="cd-days-label">Days</span>
-            </div>
-            <div class="cd-unit">
-              <span class="cd-num" id="cd-hours">00</span>
-              <span class="cd-label" id="cd-hours-label">Hours</span>
-            </div>
-            <div class="cd-unit">
-              <span class="cd-num" id="cd-minutes">00</span>
-              <span class="cd-label" id="cd-minutes-label">Minutes</span>
-            </div>
-            <div class="cd-unit">
-              <span class="cd-num" id="cd-seconds">00</span>
-              <span class="cd-label" id="cd-seconds-label">Seconds</span>
-            </div>
-          </div>
+        <div class="year-start">
+          <p class="year-start-lead">Most dental plans reset January 1.</p>
+          <p class="year-start-copy">A fresh full year of patient benefits and bookings to plan and get ahead on. Free January pilot for Ontario dental clinics.</p>
         </div>
         <div class="hero-grid">
         <div>
-          <span class="pill"><span class="dot" aria-hidden="true"></span>Pre-launch · Ontario pilot</span>
-          <h1 id="hero-title">We fill your chairs with patients you already have, <span class="accent">before their benefits disappear.</span></h1>
-          <p class="lead">CoverRecall finds patients with unused dental coverage and gets them booked before it resets, and your front desk doesn't lift a finger.</p>
+          <span class="pill"><span class="dot" aria-hidden="true"></span>Free January pilot · Ontario clinics</span>
+          <h1 id="hero-title">A new year of benefits. <span class="accent">A full year of bookings to get ahead on.</span></h1>
+          <p class="lead">CoverRecall is an AI benefits-aware recall layer that works alongside your existing recall and practice software. Nothing gets replaced. We reach patients by text and email in the language they speak at home, in your clinic's name, and your front desk confirms the booking.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#pilot">
-              Join the pilot
+              Join the January pilot
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </a>
             <a class="btn btn-outline" href="#how-it-works">See how it works</a>
           </div>
-          <p class="hero-note">Or email <a href="mailto:victor@coverrecall.ca">victor@coverrecall.ca</a></p>
+          <p class="hero-note">Set up over the holidays while clinics are closed, then launch outreach as soon as you reopen in January. Or email <a href="mailto:victor@coverrecall.ca">victor@coverrecall.ca</a></p>
         </div>
 
-        <div class="flow" role="img" aria-label="Illustration: practice software, insurer portals and front-desk spreadsheets come together in CoverRecall, which reads plan limits, flags unused coverage and patients due for a cleaning, and helps get them booked before benefits reset.">
+        <div class="flow" role="img" aria-label="Illustration: practice software, insurer portals and front-desk spreadsheets come together in CoverRecall, which reads plan limits, flags unused coverage and patients due for a cleaning, and helps get them booked for the year ahead.">
           <p class="flow-label">Today: scattered information</p>
           <div class="sources" aria-hidden="true">
             <div class="source">
@@ -579,7 +554,7 @@
               </li>
               <li>
                 <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg></span>
-                Gets them booked before benefits reset
+                Gets them booked for the year ahead
               </li>
             </ul>
           </div>
@@ -593,8 +568,8 @@
       <div class="container">
         <div class="section-head">
           <h2 id="why-title">Why CoverRecall</h2>
-          <p class="why-lead">Every patient reached in the language they speak at home, before their benefits disappear.</p>
-          <p>Recall tools tell your team who's due. CoverRecall knows what each patient's plan still covers, reaches each patient in their own language, and does the outreach for you. Then it brings back a booking your front desk confirms in one click.</p>
+          <p class="why-lead">Every patient reached in the language they speak at home, in your clinic's name, with a full year of benefits to plan around.</p>
+          <p>Recall tools tell your team who's due. CoverRecall is an AI benefits-aware recall layer that works alongside your existing recall and practice software. Nothing gets replaced. It knows what each patient's plan still covers, reaches each patient by text and email in their own language, and brings back a booking your front desk confirms.</p>
         </div>
         <div class="why-diffs">
           <article class="why-diff">
@@ -603,19 +578,19 @@
           </article>
           <article class="why-diff">
             <h3>Coverage-first.</h3>
-            <p>We see each patient's remaining coverage and reset date, and reach out based on that.</p>
+            <p>We see each patient's remaining coverage and reset date, so you can plan a full year of recall around the benefits they have now.</p>
           </article>
           <article class="why-diff">
             <h3>Done for you.</h3>
-            <p>We contact the patient ourselves and bring back a booking ready to confirm in one click.</p>
+            <p>We reach patients by text and email in the clinic's name and bring back a booking your front desk confirms.</p>
           </article>
           <article class="why-diff">
-            <h3>Paid per kept visit.</h3>
-            <p>After the free pilot, $40–50 per kept appointment: about 10–20% of a typical $250–400 Ontario recall visit.<a class="fn" href="#fn-oda">¹</a></p>
+            <h3>Free January pilot.</h3>
+            <p>Set up over the holidays while clinics are closed, then launch outreach as soon as you reopen in January.</p>
           </article>
           <article class="why-diff">
             <h3>An add-on, not a rip-out.</h3>
-            <p>Works alongside your current recall software. Nothing to replace or cancel.</p>
+            <p>Works alongside your current recall and practice software. Nothing gets replaced. We work with each clinic around how their practice operates.</p>
           </article>
         </div>
 
@@ -634,7 +609,7 @@
             <tbody>
               <tr>
                 <th scope="row">Uses what's left on each patient's plan</th>
-                <td>Yes: remaining coverage and reset date</td>
+                <td>Yes: remaining coverage for the year ahead</td>
                 <td>Ranks patients by visit history; no insurance data in its ranking</td>
                 <td>Due-date reminders</td>
                 <td>Yes: benefits data</td>
@@ -648,7 +623,7 @@
               </tr>
               <tr>
                 <th scope="row">How the clinic pays</th>
-                <td>$40–50 per kept appointment<a class="fn" href="#fn-price">²</a></td>
+                <td>Free January pilot</td>
                 <td>$395–595 a month</td>
                 <td>DentRecall $199–999 a month</td>
                 <td>Not public</td>
@@ -656,13 +631,13 @@
             </tbody>
           </table>
         </div>
-        <p class="why-note">Competitor details are from each company's public website or pricing page, as reviewed December 2026. Monthly prices are as published and may be in USD.</p>
+        <p class="why-note">Competitor details are from each company's public website or pricing page. Monthly prices are as published and may be in USD.</p>
 
         <h3 class="why-subhead">Why us</h3>
         <div class="why-us">
           <article class="why-diff">
             <h3>First principles: the pieces already exist. We connect them.</h3>
-            <p>The patient, the money left on their plan and the open chair are already there. CoverRecall connects them and earns a small share of a visit that otherwise wouldn't have happened.</p>
+            <p>The patient, the money left on their plan and the open chair are already there. CoverRecall connects them so a visit that otherwise wouldn't have happened can get booked.</p>
           </article>
           <article class="why-diff">
             <h3>Built like Palantir: a coverage map that gets smarter every day.</h3>
@@ -675,7 +650,7 @@
           <ul class="chips">
             <li class="chip">Personal benefits-left link</li>
             <li class="chip">Texts and emails in the patient's own language</li>
-            <li class="chip">Dec/Jan treatment splitter</li>
+            <li class="chip">Outreach in the clinic's name</li>
           </ul>
         </div>
         <div class="coming">
@@ -691,15 +666,13 @@
 
         <div class="why-cta">
           <a class="btn btn-primary" href="#pilot">
-            Claim a free pilot spot
+            Claim a free January pilot spot
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </a>
-          <p class="why-cta-note">Free for 3 Ontario clinics through December 31, 2026.</p>
+          <p class="why-cta-note">Free January pilot for Ontario dental clinics. Set up over the holidays, launch outreach when you reopen.</p>
         </div>
         <div class="why-footnotes">
           <p id="fn-census">* Statistics Canada, 2021 Census, Toronto census metropolitan area.</p>
-          <p id="fn-oda">¹ 2026 ODA Suggested Fee Guide, as publicly reported.</p>
-          <p id="fn-price">² Our planned post-pilot price. The pilot is free.</p>
         </div>
       </div>
     </section>
@@ -733,7 +706,7 @@
           </article>
         </div>
         <div class="problem-summary">
-          <p><strong>CoverRecall brings these together,</strong> so practices can see who still has unused coverage or is due for a cleaning and get them booked before their benefits reset.</p>
+          <p><strong>CoverRecall brings these together,</strong> so practices can see who still has unused coverage or is due for a cleaning and plan a full year of bookings from the January start.</p>
         </div>
       </div>
     </section>
@@ -758,8 +731,8 @@
           </li>
           <li class="step">
             <div class="step-num" aria-hidden="true">3</div>
-            <h3>Gets them booked in time</h3>
-            <p>It gets them booked before their benefits reset.</p>
+            <h3>Gets them booked</h3>
+            <p>Patients are reached by text and email in the clinic's name, and the front desk confirms the booking.</p>
           </li>
         </ol>
       </div>
@@ -772,7 +745,7 @@
           <p class="eyebrow">Who it's for</p>
           <h2 id="who-title">Built for dental practice owners and office managers in Canada.</h2>
           
-          <p>CoverRecall is pre-launch and is starting with a small pilot group of Ontario practices before going Canada-wide.</p>
+          <p>CoverRecall is starting with a free January pilot for Ontario dental clinics, then going Canada-wide. We work with each clinic around how their practice operates.</p>
         </div>
         <div class="who-cards">
           <article class="who-card">
@@ -781,7 +754,7 @@
             </div>
             <div>
               <h3>Dental practice owners</h3>
-              <p>Know which of your patients still have unused coverage or are due for a cleaning, so visits get booked before benefits reset.</p>
+              <p>Know which of your patients still have unused coverage or are due for a cleaning, so you can plan a full year of bookings from the January start.</p>
             </div>
           </article>
           <article class="who-card">
@@ -802,14 +775,14 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Your clinic's numbers</p>
-          <h2 id="calc-title">See the revenue at stake.</h2>
-          <p>Enter your own patient count and recall fee. Example numbers are filled in so you can see the math. Replace them with your clinic's own.</p>
+          <h2 id="calc-title">See a full year of recall value.</h2>
+          <p>Most plans reset in January, so this is a full year of bookings to plan and get ahead on. Enter your own patient count and recall fee. Example numbers are filled in so you can see the math. Replace them with your clinic's own.</p>
         </div>
         <div class="calc-layout">
           <div class="calc-card">
             <p class="example-note"><span class="pill"><span class="dot" aria-hidden="true"></span>Example numbers</span> Replace these with your clinic's own.</p>
             <div class="calc-fields">
-              <label for="calc-patients">Patients who haven't used their full benefits this year, or are overdue for a recall visit
+              <label for="calc-patients">Patients due for recall this year, or whose new-year benefits can cover a visit
                 <input id="calc-patients" type="number" inputmode="numeric" min="0" step="1" value="25">
               </label>
               <label for="calc-fee">Your average recall visit fee (CAD)
@@ -822,12 +795,12 @@
           </div>
           <div class="calc-results" aria-live="polite">
             <div>
-              <p class="calc-kicker">Dollars at stake</p>
+              <p class="calc-kicker">Full-year recall value</p>
               <p class="calc-figure" id="calc-stake">CAD 4,500.00</p>
               <p class="calc-hint" id="calc-stake-formula">25 × CAD 180.00</p>
             </div>
             <div>
-              <p class="calc-kicker">Estimated recovered</p>
+              <p class="calc-kicker">Estimated booked this year</p>
               <p class="calc-figure" id="calc-recovered">CAD 900.00</p>
               <p class="calc-hint" id="calc-recovered-formula">CAD 4,500.00 × 20%</p>
             </div>
@@ -841,15 +814,16 @@
       <div class="container">
         <div class="pilot-box">
           <div>
-            <p class="eyebrow">Pilot program</p>
-            <h2 id="pilot-title">Join our Ontario pilot.</h2>
-            <p>CoverRecall is pre-launch. We're starting with a small pilot group of Ontario practices before going Canada-wide. If you run a dental practice and want to be part of it, we'd like to hear from you.</p>
+            <p class="eyebrow">January pilot</p>
+            <h2 id="pilot-title">Free January pilot for Ontario dental clinics.</h2>
+            <p>Most dental benefit plans reset on January 1, giving clinics a fresh full year of patient benefits and bookings to plan. We can set up over the holidays while clinics are closed, then launch outreach as soon as you reopen in January. CoverRecall works alongside your existing recall and practice software. Nothing gets replaced. We work with each clinic around how their practice operates.</p>
+            <p class="pilot-founding">Benefits-aware recall is just the first layer. Founding January pilot clinics get first access as we roll out what's next.</p>
           </div>
           <div class="pilot-side" aria-hidden="true">
             <img src="assets/logo/coverrecall-horizontal-dark.png" alt="" width="800" height="177">
           </div>
           <form id="pilot-form" class="pilot-form" action="https://formsubmit.co/victor@coverrecall.ca" method="POST">
-            <input type="hidden" name="_subject" value="CoverRecall pilot sign-up">
+            <input type="hidden" name="_subject" value="CoverRecall January pilot sign-up">
             <input type="hidden" name="_captcha" value="false">
             <input type="hidden" name="_template" value="table">
             <input type="hidden" name="_next" value="https://coverrecall.ca/thanks.html">
@@ -876,7 +850,7 @@
             </div>
             <div class="form-actions">
               <button class="btn btn-primary" type="submit">
-                Join the pilot
+                Join the January pilot
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
               </button>
               <p class="pilot-fallback">Or email <a href="mailto:victor@coverrecall.ca">victor@coverrecall.ca</a></p>
@@ -900,53 +874,6 @@
   </footer>
   <script>
     (function () {
-      // January 1 00:00 in America/Toronto is 05:00 UTC. January is always EST (UTC−5).
-      var TARGET_HOUR_UTC = 5;
-
-      function nextReset(nowMs) {
-        var year = new Date(nowMs).getUTCFullYear();
-        var target = Date.UTC(year, 0, 1, TARGET_HOUR_UTC, 0, 0, 0);
-        if (nowMs >= target) target = Date.UTC(year + 1, 0, 1, TARGET_HOUR_UTC, 0, 0, 0);
-        return target;
-      }
-
-      function pad(n) { return (n < 10 ? "0" : "") + n; }
-
-      var units = document.getElementById("countdown-units");
-      var countdown = document.querySelector(".countdown");
-      if (units && countdown) {
-        countdown.classList.add("is-ready");
-        var dayEl = document.getElementById("cd-days");
-        var hourEl = document.getElementById("cd-hours");
-        var minuteEl = document.getElementById("cd-minutes");
-        var secondEl = document.getElementById("cd-seconds");
-        var dayLabel = document.getElementById("cd-days-label");
-        var hourLabel = document.getElementById("cd-hours-label");
-        var minuteLabel = document.getElementById("cd-minutes-label");
-        var secondLabel = document.getElementById("cd-seconds-label");
-
-        function tick() {
-          var diff = nextReset(Date.now()) - Date.now();
-          if (diff < 0) diff = 0;
-          var total = Math.floor(diff / 1000);
-          var days = Math.floor(total / 86400);
-          var hours = Math.floor((total % 86400) / 3600);
-          var minutes = Math.floor((total % 3600) / 60);
-          var seconds = total % 60;
-          dayEl.textContent = String(days);
-          hourEl.textContent = pad(hours);
-          minuteEl.textContent = pad(minutes);
-          secondEl.textContent = pad(seconds);
-          dayLabel.textContent = days === 1 ? "Day" : "Days";
-          hourLabel.textContent = hours === 1 ? "Hour" : "Hours";
-          minuteLabel.textContent = minutes === 1 ? "Minute" : "Minutes";
-          secondLabel.textContent = seconds === 1 ? "Second" : "Seconds";
-        }
-
-        tick();
-        setInterval(tick, 1000);
-      }
-
       var patientsEl = document.getElementById("calc-patients");
       var feeEl = document.getElementById("calc-fee");
       var rateEl = document.getElementById("calc-rate");
