@@ -241,8 +241,25 @@
     .why-footnotes { margin-top: 22px; }
     .why-footnotes p { margin: 0 0 4px; }
     .fn { color: var(--teal); font-weight: 700; text-decoration: none; }
-    .coming, .pilot-now { margin-top: 36px; }
-    .coming h3, .pilot-now h3 {
+    .roadmap-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 36px;
+      align-items: stretch;
+    }
+    .pilot-now, .whats-next {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+    }
+    .whats-next {
+      border-style: dashed;
+      border-color: #C5D0D3;
+      background: transparent;
+    }
+    .pilot-now h3, .whats-next h3 {
       margin: 0 0 12px;
       font-size: 13px;
       font-weight: 700;
@@ -251,6 +268,12 @@
       color: var(--muted);
     }
     .pilot-now h3 { color: var(--teal); }
+    .whats-next p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 16px;
+      line-height: 1.55;
+    }
     .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
     .chip {
       border: 1px dashed #C5D0D3;
@@ -449,7 +472,7 @@
       .header-inner { height: 66px; }
       .brand img { width: 176px; }
       .nav a:not(.btn) { display: none; }
-      .cards-3, .steps, .why-diffs, .why-us, .calc-layout, .pilot-form { grid-template-columns: 1fr; }
+      .cards-3, .steps, .why-diffs, .why-us, .calc-layout, .pilot-form, .roadmap-pair { grid-template-columns: 1fr; }
       .pilot { padding-bottom: 64px; }
       .footer-meta { align-items: flex-start; }
     }
@@ -471,7 +494,7 @@
       .hub li { font-size: 15px; }
       .pilot-box { padding: 40px 24px; border-radius: 22px; }
       .pilot-form .btn, .pilot-form .form-actions { width: 100%; }
-      .calc-card, .calc-results { padding: 22px 18px; }
+      .calc-card, .calc-results, .pilot-now, .whats-next { padding: 22px 18px; }
     }
   </style>
 </head>
@@ -645,23 +668,19 @@
           </article>
         </div>
 
-        <div class="pilot-now">
-          <h3>In the pilot today</h3>
-          <ul class="chips">
-            <li class="chip">Personal benefits-left link</li>
-            <li class="chip">Texts and emails in the patient's own language</li>
-            <li class="chip">Outreach in the clinic's name</li>
-          </ul>
-        </div>
-        <div class="coming">
-          <h3>Coming next · not yet available</h3>
-          <ul class="chips">
-            <li class="chip">AI voice agent</li>
-            <li class="chip">Predetermination autopilot</li>
-            <li class="chip">Family plan stacking</li>
-            <li class="chip">CDCP mode</li>
-            <li class="chip">Coverage network for insurers and employers</li>
-          </ul>
+        <div class="roadmap-pair">
+          <div class="pilot-now">
+            <h3>In the pilot today</h3>
+            <ul class="chips">
+              <li class="chip">Personal benefits-left link</li>
+              <li class="chip">Texts and emails in the patient's own language</li>
+              <li class="chip">Outreach in the clinic's name</li>
+            </ul>
+          </div>
+          <div class="whats-next">
+            <h3>What's next</h3>
+            <p>Benefits-aware recall is just the first layer. Founding January pilot clinics get first access as we unlock what comes next.</p>
+          </div>
         </div>
 
         <div class="why-cta">
